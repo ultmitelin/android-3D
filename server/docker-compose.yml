@@ -1,0 +1,14 @@
+services:
+  proxy:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      # 容器内看不到仓库路径，把内置模型挂进来当 mock 产物
+      MOCK_MODEL_PATH: /srv/demo.glb
+    volumes:
+      - ./data:/srv/data
+      - ../app/src/main/assets/bundled_models/hunyuan3d.glbdat:/srv/demo.glb:ro
+    restart: unless-stopped

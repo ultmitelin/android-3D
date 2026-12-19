@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>3DCompare 对比引擎</title>
+
+  <!--
+    3DCompare 原生 App 的对比渲染页。
+
+    设计原则：
+      1. 只做「渲染」，不做业务。选模型、切模式、状态提示全部由 Kotlin/Compose 驱动；
+      2. 复用工程内已有的本地依赖（model-viewer / three.js / GLTFLoader），不重复实现；
+      3. 通过 window.AppHost / window.AppBridge 与原生双向通信，协议见 bridge.js；
+      4. 所有模型 URL 由原生注入（https://appassets.androidplatform.net/models/**），
+         页面自身不拼装任何文件路径，避免路径穿越与编码问题。
+
+    两个槽位 A / B 各自持有：
+      · 一个 <model-viewer>（纹理 / 灰模）
+      · 一个 <canvas>（法线视图，由 three.js 独立渲染，避免污染 model-viewer 内部材质）
+
+    注：camera-controls 上必须带 disable-pan。相机同步只共享归一化参数
+    （theta/phi/fov/zoom），target 恒为各模型自身的包围盒中心；
+    一旦允许平移，纹理视图的 target 就会偏离中心，而法线视图无法复现，
+    两个模式就会出现「同一个模型位置不一样」的错觉。
+  -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../libs/three.module.js",
+        "three/addons/": "../libs/addons/"
+      }
+    }
+  </script>
+  <script type="module" src="../libs/model-viewer.min.js"></script>
+  <link rel="stylesheet" href="compare.css">
+</head>
+
+<body>
+  <main id="stage" aria-label="3D 模型对比舞台">
+    <section class="slot" data-slot="A">
+      <model-viewer id="viewerA"
+                    class="viewer"
+                    camera-controls
+                    disable-pan
+                    touch-action="none"
+                    interaction-prompt="none"
+                    environment-image="neutral"
+                    shadow-intensity="0.9"
+                    exposure="1.05"
+                    interpolation-decay="0"
+                    alt="模型 A"></model-viewer>
+      <canvas id="normalA" class="normal-canvas" hidden></canvas>
+      <div id="hintA" class="slot-hint">选择模型 A</div>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <section class="slot" data-slot="B">
+      <model-viewer id="viewerB"
+                    class="viewer"
+                    camera-controls
+                    disable-pan
+                    touch-action="none"
+                    interaction-prompt="none"
+                    environment-image="neutral"
+                    shadow-intensity="0.9"
+                    exposure="1.05"
+                    interpolation-decay="0"
+                    alt="模型 B"></model-viewer>
+      <canvas id="normalB" class="normal-canvas" hidden></canvas>
+      <div id="hintB" class="slot-hint">选择模型 B</div>
+    </section>
+  </main>
+
+  <!-- 顺序有意义：bridge.js 先建立 AppHost，compare.js 再注册命令处理器 -->
+  <script type="module" src="bridge.js"></script>
+  <script type="module" src="compare.js"></script>
+</body>
+</html>

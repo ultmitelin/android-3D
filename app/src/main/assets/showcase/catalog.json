@@ -1,0 +1,60 @@
+{
+  "_comment": "3DCompare 在线示例目录。path 为相对 settings.showcaseBaseUrl 的路径；不含任何模型二进制，全部按需下载。orientation 对应原网页引擎 PRESET 中每个模型的朝向修正（无修正可省略）。若你的静态资源部署在别处，只需在 App 内修改 base URL，或直接编辑本文件。",
+  "version": 2,
+  "items": [
+    {
+      "id": "g01-pixal3d",
+      "title": "Pixal3D · 组 01",
+      "category": "鞋服",
+      "path": "group-01/pixal3d.glb",
+      "description": "Pixal3D 生成结果，用于与其它方案做同图对比。",
+      "approxSizeMb": 70,
+      "orientation": "0deg 0deg 0deg"
+    },
+    {
+      "id": "g01-pixal3d-hy3d",
+      "title": "Pixal3D + HY3D 贴图 · 组 01",
+      "category": "鞋服",
+      "path": "group-01/pixal3d-hy3d.glb",
+      "description": "Pixal3D 几何 + HY3D 贴图，纹理细节更完整。",
+      "approxSizeMb": 43,
+      "orientation": "0deg 0deg 0deg"
+    },
+    {
+      "id": "g01-rodin",
+      "title": "Rodin Gen2.5-High · 组 01",
+      "category": "数码",
+      "path": "group-01/rodin-gen2.5-high.glb",
+      "description": "Rodin Gen2.5 高精度模式结果。",
+      "approxSizeMb": 19,
+      "orientation": "0deg 0deg 0deg"
+    },
+    {
+      "id": "g01-tripo",
+      "title": "Tripo V3.1 · 组 01",
+      "category": "家具",
+      "path": "group-01/tripo-v3.1.glb",
+      "description": "Tripo V3.1 生成结果，朝向需要 +90° 偏航修正（已在 orientation 中携带）。",
+      "approxSizeMb": 56,
+      "orientation": "0deg 0deg 90deg"
+    },
+    {
+      "id": "g01-hunyuan3d",
+      "title": "混元 3D · 组 01",
+      "category": "鞋服",
+      "path": "group-01/hunyuan3d.glb",
+      "description": "混元 3D 生成结果。",
+      "approxSizeMb": 17,
+      "orientation": "0deg 0deg 0deg"
+    },
+    {
+      "id": "showcase-zang-si",
+      "title": "藏丝狮聪 · Pixal3D + HY 贴图",
+      "category": "精选",
+      "path": "showcase/ZangSiShiCong_Skin-Pixal3D+Hy贴图.glb",
+      "description": "精选案例，几何与贴图质量较高。",
+      "approxSizeMb": 44,
+      "orientation": "0deg 0deg 0deg"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    正式包：只允许 HTTPS。
+
+    下载源与 AI 后端地址都是用户可配置的，但正式包不应放宽明文传输；
+    调试包在同名文件中放开明文，方便连内网静态服务器（http://192.168.x.x:8000）。
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

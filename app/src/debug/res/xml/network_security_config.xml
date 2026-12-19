@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    调试包：允许明文 HTTP。
+
+    原因：开发时下载源经常是内网/本机的静态服务器（如 python -m http.server），
+    targetSdk 28+ 默认禁止明文，会在 OkHttp 里抛出
+    "CLEARTEXT communication to ... not permitted"，
+    表现为「下载模型用不了」但看不出原因。
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+            <!-- 便于用 Charles / mitmproxy 抓包排查下载问题 -->
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

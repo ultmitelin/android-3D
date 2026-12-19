@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -34,11 +35,13 @@ android {
         compose = true
     }
 
-    // GLB 模型不压缩，便于 AssetManager 直接读取
+    // 打包策略：
+    //  · `!*.glb` 按**文件名**排除所有 .glb，避免误把大型模型资源打进 APK；
+    //  · 因此 assets/bundled_models/ 里的内置模型故意用 `.glbdat` 后缀（内容是完整 GLB），
+    //    首次启动时由 BundledModels + ModelFileStore 拷贝进私有目录并还原为 .glb；
+    //  · libs / HTML 等小体积资源正常随 APK 打包。
     androidResources {
-        noCompress += listOf("glb")
-        // 方案 B：GLB 模型不打进 APK，改由应用私有目录提供（见 WebAssetConfig.kt）
-        // 追加忽略所有 .glb（AGP 默认忽略规则已在集合中）
+        noCompress += listOf("glb", "gltf", "bin", "glbdat")
         ignoreAssetsPatterns += "!*.glb"
     }
 }
@@ -53,7 +56,17 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.webkit)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.compose.material.icons.core)
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.sqlite)
+    ksp(libs.androidx.room.compiler)
+    implementation(libs.okhttp)
+    implementation(libs.kotlinx.coroutines.android)
     testImplementation(libs.junit)
+    testImplementation(libs.json)
+    // 仅用于测试 ViewModel 的 StateFlow（runTest / 标准 TestDispatcher），非产品运行期依赖
+    testImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)

@@ -4,27 +4,24 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.ui.Modifier
-import com.example.a3dcompare.ui.theme._3DCompareTheme
-import com.example.a3dcompare.web.WebAssetConfig
-import com.example.a3dcompare.web.WebViewScreen
+import com.example.a3dcompare.ui.AppRoot
 
+/**
+ * 唯一的 Activity。
+ *
+ * 这里刻意保持极薄：只负责启用 edge-to-edge 并把根 Composable 挂上去，
+ * 业务逻辑分布在 ViewModel / Repository / WebEngine 各层，避免 Activity 膨胀。
+ */
 class MainActivity : ComponentActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        val container = (application as CompareApplication).container
+
         setContent {
-            _3DCompareTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    WebViewScreen(
-                        url = WebAssetConfig.ENTRY_URL,
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
-            }
+            AppRoot(container = container)
         }
     }
 }
